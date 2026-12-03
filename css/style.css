@@ -16,6 +16,14 @@
   --color-koomparador: #202535;       /* Azul carbón (fondo de marca) */
   --color-koomparador-accent: #05c1c6; /* Turquesa */
 
+  /* Colores de los logos del ecosistema (el oscuro, para botones con texto blanco) */
+  --color-koolaborador: #4f8bc9;
+  --color-koolaborador-dark: #2f679f;
+  --color-koodice: #ed6ba5;
+  --color-koodice-dark: #b83f78;
+  --color-kooclock: #82407d;
+  --color-kooclock-dark: #6a3266;
+
   --font-heading: "Manrope", "Roboto", system-ui, sans-serif;
   --font-base: "Roboto", "Manrope", system-ui, sans-serif;
 
@@ -982,6 +990,183 @@ ul {
 .footer__bottom p {
   color: #9c9c9c;
   font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Marcas del ecosistema — logos originales y color de cada producto
+   ========================================================================== */
+.marca--koomparador { --marca: var(--color-koomparador-accent); --marca-dark: var(--color-koomparador); }
+.marca--koolaborador { --marca: var(--color-koolaborador); --marca-dark: var(--color-koolaborador-dark); }
+.marca--koodice { --marca: var(--color-koodice); --marca-dark: var(--color-koodice-dark); }
+.marca--kooclock { --marca: var(--color-kooclock); --marca-dark: var(--color-kooclock-dark); }
+
+.nav__dropdown-link {
+  display: flex;
+  align-items: center;
+  border-left: 3px solid transparent;
+}
+
+.nav__dropdown-link:hover {
+  border-left-color: var(--marca);
+}
+
+.nav__dropdown-logo {
+  height: 22px;
+  width: auto;
+}
+
+.text-swiper__logo {
+  height: 1.15em;
+  width: auto;
+  margin-right: 0.15em;
+  vertical-align: -0.12em;
+}
+
+.solution-nav__link {
+  padding: 0.55rem 1.1rem;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+
+.solution-nav__link:hover {
+  border-color: var(--marca);
+}
+
+.solution-nav__link.is-active {
+  background-color: var(--color-bg);
+  border-color: var(--marca);
+  box-shadow: inset 0 -3px 0 var(--marca), 0 6px 18px rgba(38, 38, 38, 0.08);
+}
+
+.solution-nav__logo {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.solution.marca--koomparador,
+.solution.marca--koolaborador,
+.solution.marca--koodice,
+.solution.marca--kooclock {
+  border-top: 0;
+  border-left: 5px solid var(--marca);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--marca) 9%, #fff) 0%, var(--color-bg-alt) 55%);
+}
+
+.solution__brand {
+  margin-bottom: 0.4rem;
+}
+
+.solution__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.solution__slogan {
+  color: var(--marca-dark);
+  margin-bottom: 1.25rem;
+}
+
+.solution__text > p a {
+  color: var(--marca-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.solution__list li::before {
+  background-color: var(--marca, var(--color-primary));
+}
+
+.solution .btn--primary {
+  background-color: var(--marca-dark);
+  border-color: var(--marca-dark);
+  color: #fff;
+}
+
+.solution .btn--primary:hover {
+  background-color: var(--marca);
+  border-color: var(--marca);
+}
+
+.solution__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.solution__eco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.solution__eco-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-right: 0.25rem;
+}
+
+.solution__eco-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.solution__eco-link:hover {
+  border-color: var(--marca);
+  transform: translateY(-2px);
+}
+
+.solution__eco-logo {
+  display: block;
+  height: 16px;
+  width: auto;
+}
+
+.footer__marca {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.7rem;
+  background-color: #fff;
+  border-radius: 8px;
+  transition: transform var(--transition);
+}
+
+.footer__marca:hover {
+  transform: translateX(3px);
+}
+
+.footer__marca-logo {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .solution__logo {
+    height: 34px;
+  }
+
+  .solution-nav__logo {
+    height: 16px;
+  }
+
+  .solution-nav__link {
+    padding: 0.45rem 0.8rem;
+  }
 }
 
 /* ==========================================================================
