@@ -40,7 +40,7 @@ tono) se han extraído de:
 - `docs/01 DEFINICION DE KOOPERADOR GROUP(1).docx` — descripción de Kooperador Group y su
   ecosistema de productos: **Koomparador**, **Koolaborador**, **Koodice** y **Kooclock**.
 - `docs/Kooperador_Branding.doc` — ficha de identidad de marca (logotipo, paleta de colores,
-  tipografía Manrope/Roboto, tono visual).
+  tipografía Manrope/Roboto, tono visual). En la web, desde el 09/12/2026: Bricolage Grotesque en títulos e Instrument Sans en texto.
 
 Paleta aplicada en `src/css/style.css` (`:root`):
 
@@ -56,7 +56,7 @@ Paleta aplicada en `src/css/style.css` (`:root`):
 ## Notas
 
 - **Todas las librerías se sirven en local** desde `src/vendor/` (sin CDNs): jQuery 3.7.1,
-  GSAP 3.12.5 + ScrollTrigger, Lenis, Swiper 11, Magnific Popup 1.1.0, SplitType 0.3.4,
+  GSAP 3.12.5, Lenis, Swiper 11, Magnific Popup 1.1.0, SplitType 0.3.4,
   SlickNav 1.0.10 y Bootstrap Grid 5.3.3. La página funciona sin conexión.
 - Si añades imágenes nuevas del banco original (`docs/img/`), cópialas a `src/assets/img/` —
   `docs/` no se despliega, solo `src/`.
@@ -70,8 +70,7 @@ página sigue funcionando:
 
 - **Lenis**: scroll con inercia; las anclas internas pasan por `lenis.scrollTo` con offset para
   el header fijo. CSS de soporte en `style.css` (bloque "Lenis").
-- **GSAP + ScrollTrigger**: animaciones de aparición al hacer scroll en tarjetas de producto,
-  estadísticas, bloques de solución, sectores, feature, sobre nosotros y formulario.
+- **GSAP**: solo la intro del hero al cargar. Sin animaciones de aparición al hacer scroll (quitadas el 09/12/2026); el contador de las estadísticas sigue con IntersectionObserver.
 - **SplitType + GSAP**: titular del hero animado letra a letra (`types: "words,chars"` para que
   no se partan las palabras).
 - **Swiper**: carrusel de tarjetas de producto bajo el hero (1 tarjeta en móvil, 2 en tablet,

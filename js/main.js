@@ -30,10 +30,6 @@ $(function () {
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
-
-    if (window.ScrollTrigger) {
-      lenis.on("scroll", ScrollTrigger.update);
-    }
   }
 
   $(document).on("click", 'a[href^="#"]', function (event) {
@@ -54,21 +50,6 @@ $(function () {
       // Si el bloque no cabe entero, el offset se limita a 0 para no perder su inicio.
       let scrollToTarget = function () {
         let targetEl = $(href)[0];
-
-        // Si el bloque destino todavía no jugó su animación de aparición
-        // (GSAP + ScrollTrigger, más abajo), sigue con el "y: 40" de partida
-        // aplicado: medir su altura/posición ahora daría un resultado que
-        // cambiará en cuanto el ScrollTrigger se dispare al llegar el scroll.
-        // Se fuerza a su estado final antes de medir para que coincida ya
-        // desde el primer click.
-        if (window.ScrollTrigger) {
-          let trigger = ScrollTrigger.getAll().filter(function (st) {
-            return st.trigger === targetEl;
-          })[0];
-          if (trigger && trigger.progress < 1) {
-            trigger.animation.progress(1);
-          }
-        }
 
         let blockHeight = targetEl.getBoundingClientRect().height;
         let centerOffset = -(window.innerHeight - blockHeight) / 2;
@@ -125,20 +106,17 @@ $(function () {
   if (window.gsap) {
     introTl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-    introTl.from(".hero .eyebrow", { opacity: 0, y: 16, duration: 0.5 });
-
     if (window.SplitType) {
-      // Split solo en ".hero__typed": ".hero__highlight" lleva el degradado y no se
-      // puede trocear en chars, porque cada char perdería el "background-clip: text".
+      // Split solo en ".hero__typed": ".hero__highlight" entra después como bloque.
       let heroSplit = new SplitType(".hero__typed", { types: "words,chars" });
       introTl.from(heroSplit.chars, {
         opacity: 0,
         y: 24,
         duration: 0.5,
         stagger: 0.02
-      }, "-=0.25");
+      });
     } else {
-      introTl.from(".hero__typed", { opacity: 0, y: 24, duration: 0.5 }, "-=0.25");
+      introTl.from(".hero__typed", { opacity: 0, y: 24, duration: 0.5 });
     }
 
     introTl
@@ -265,50 +243,5 @@ $(function () {
     document.querySelectorAll(".stat__value").forEach(function (el) {
       statObserver.observe(el);
     });
-  }
-
-  // Animaciones de aparición al hacer scroll (GSAP + ScrollTrigger, si están cargados)
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from(".stat", {
-      scrollTrigger: { trigger: ".stats", start: "top 85%" },
-      opacity: 0,
-      y: 20,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: "power2.out"
-    });
-
-    gsap.utils.toArray(".solution").forEach(function (solution) {
-      gsap.from(solution, {
-        scrollTrigger: { trigger: solution, start: "top 85%" },
-        opacity: 0,
-        y: 40,
-        duration: 0.7,
-        ease: "power2.out"
-      });
-    });
-
-    gsap.from(".sector-strip__item", {
-      scrollTrigger: { trigger: ".sector-strip", start: "top 85%" },
-      opacity: 0,
-      y: 20,
-      duration: 0.5,
-      stagger: 0.08,
-      ease: "power2.out"
-    });
-
-    gsap.utils.toArray([".feature__inner", ".about__content", ".form"]).forEach(
-      function (el) {
-        gsap.from(el, {
-          scrollTrigger: { trigger: el, start: "top 88%" },
-          opacity: 0,
-          y: 30,
-          duration: 0.7,
-          ease: "power2.out"
-        });
-      }
-    );
   }
 });
