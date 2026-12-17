@@ -35,6 +35,10 @@ $(function () {
   $(document).on("click", 'a[href^="#"]', function (event) {
     let href = $(this).attr("href");
 
+    if (href === "#") {
+      return;
+    }
+
     if (lenis && href === "#top") {
       // El hero se centra verticalmente dentro de ".above-fold", así que su borde
       // superior no coincide con scrollY 0: ir "arriba del todo" debe apuntar al
